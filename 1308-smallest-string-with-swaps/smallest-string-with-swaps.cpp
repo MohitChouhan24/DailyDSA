@@ -31,7 +31,7 @@ class Solution {
 public:
     string smallestStringWithSwaps(string s, vector<vector<int>>& pairs) {
         int n = s.size();
-        DSU ds(n+1);
+        DSU ds(n);
         for(int i = 0; i < pairs.size(); i++){
             ds.unionSet(pairs[i][0],pairs[i][1]);
         }
