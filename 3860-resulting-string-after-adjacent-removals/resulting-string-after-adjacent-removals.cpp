@@ -6,7 +6,7 @@ public:
         st.push(s[0]);
         for(int i = 1; i < s.length(); i++){
             if(!st.empty() && 
-            (abs(s[i]-st.top()) == 1 || (s[i]=='a' && st.top()=='z') || (s[i] =='z' && st.top() == 'a'))){
+            (abs(s[i]-st.top()) == 1 || abs(s[i]-st.top()) == 25)){
                 st.pop();
                 continue;
             }
