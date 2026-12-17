@@ -2,7 +2,7 @@ class Solution {
 public:
     int longestArithmetic(vector<int>& nums) {
         int n = nums.size();
-        if(n <= 2)return n;
+        if(n<=2)return n;
 
         vector<int>left(n,1),right(n,1);
         left[1] = 2;
@@ -16,7 +16,7 @@ public:
         }
         right[n-2] = 2;
         for(int i = n-3; i >= 0; i--){
-            if(nums[i+1]-nums[i] == nums[i+2]-nums[i+1]){
+            if(nums[i+1]-nums[i]==nums[i+2]-nums[i+1]){
                 right[i] = right[i+1]+1;
             }
             else{
@@ -29,10 +29,10 @@ public:
         }
         for(int i = 1; i < n-1; i++){
             int gap = nums[i+1]-nums[i-1];
-            if(gap % 2 == 0){
+            if(gap%2==0){
                 int midgap = gap/2;
-                int lcount = (left[i-1] == 1 || nums[i-1]-nums[i-2] == midgap) ? left[i-1]:1;
-                int rcount = (right[i+1]== 1 || nums[i+2]-nums[i+1] == midgap) ? right[i+1]:1;
+                int lcount = (left[i-1]==1 || nums[i-1]-nums[i-2] == midgap) ? left[i-1] : 1;
+                int rcount = (right[i+1] == 1 || nums[i+2]-nums[i+1] == midgap ) ? right[i+1] : 1;
                 ans = max(ans,lcount+1+rcount);
             }
         }
