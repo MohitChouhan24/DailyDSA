@@ -1,23 +1,20 @@
 class Solution {
 public:
     int minDeletion(string s, int k) {
-        unordered_map<char,int>freq;
+        vector<int>freq(26,0);
         for(char c : s){
-            freq[c]++;
+            freq[c-'a']++;
         }
-        priority_queue<int,vector<int>,greater<>>minHeap;
+        sort(freq.begin(),freq.end());
+        int distinct = 0;
         int ans = 0;
-        for(auto &p : freq){
-            if(minHeap.size() < k){
-                minHeap.push(p.second);
-            }
-            else if(minHeap.top() < p.second){
-                ans += minHeap.top();
-                minHeap.pop();
-                minHeap.push(p.second);
-            }
-            else{
-                ans += p.second;
+        for(int f : freq){
+            if(f > 0)distinct++;
+        }
+        for(int i = 0; i < 26 && distinct > k; i++){
+            if(freq[i] > 0){
+                ans += freq[i];
+                distinct--;
             }
         }
         return ans;
