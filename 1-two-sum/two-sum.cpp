@@ -1,13 +1,23 @@
 class Solution {
 public:
     vector<int> twoSum(vector<int>& nums, int target) {
-        unordered_map<int,int>map;
+        vector<pair<int,int>>arr;
         for(int i = 0; i < nums.size(); i++){
-            int c = target-nums[i];
-            if(map.count(c)){
-                return {i,map[c]};
+            arr.push_back({nums[i],i});
+        }
+        sort(arr.begin(),arr.end());
+        int i = 0, j = arr.size()-1;
+        while(i < j){
+            int sum = arr[i].first+arr[j].first;
+            if(sum == target){
+                return {arr[i].second,arr[j].second};
             }
-            map[nums[i]] = i;
+            else if(sum < target){
+                i++;
+            }
+            else{
+                j--;
+            }
         }
         return {};
     }
