@@ -1,16 +1,6 @@
 class Solution {
 public:
     string trafficSignal(int timer) {
-        switch(timer){
-            case 0:
-                return "Green";
-            case 30:
-                return "Orange";
-            case 31 ... 90:
-                return "Red";
-            default :
-                return "Invalid";
-        }
-
+        return timer==0?"Green":timer==30?"Orange":timer>30&&timer<=90?"Red":"Invalid";   
     }
 };
