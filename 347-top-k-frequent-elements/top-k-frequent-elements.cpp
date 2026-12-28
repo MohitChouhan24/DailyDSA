@@ -5,20 +5,16 @@ public:
         for(int num : nums){
             freq[num]++;
         }
-        priority_queue<pair<int,int>,vector<pair<int,int>>,greater<>>minHeap;
-        for(auto &p : freq){
-            if(minHeap.size() < k){
-                minHeap.push({p.second,p.first});
-            }
-            else if(minHeap.size() == k && minHeap.top().first < p.second){
-                minHeap.pop();
-                minHeap.push({p.second,p.first});
-            }
+        priority_queue<pair<int,int>>maxHeap;
+        for(auto& p : freq){
+            maxHeap.push({p.second,p.first});
         }
+        int i = 0;
         vector<int>ans;
-        while(minHeap.size() > 0){
-            ans.push_back(minHeap.top().second);
-            minHeap.pop();
+        while(i < k){  
+            ans.push_back(maxHeap.top().second);
+            maxHeap.pop();
+            i++;
         }
         return ans;
     }
