@@ -1,23 +1,15 @@
 class Solution {
 public:
     int subarraySum(vector<int>& nums, int k) {
+        int count = 0;
         int n = nums.size();
-        vector<int>prefix(n,0);
-        prefix[0] = nums[0];
-        for(int i = 1; i < n; i++){
-            prefix[i] = prefix[i-1]+nums[i];
-        }
-        unordered_map<int,int>map;
-        int ans = 0;
         for(int i = 0; i < n; i++){
-            if(prefix[i] == k){
-                ans++;
+            int sum = 0;
+            for(int j = i; j < n; j++){
+                sum += nums[j];
+                if(sum == k)count++;
             }
-            if(map.find(prefix[i]-k) != map.end()){
-                ans += map[prefix[i]-k];
-            }
-            map[prefix[i]]++;
         }
-        return ans;
+        return count;
     }
 };
